@@ -6,6 +6,7 @@
 
 import { createHash } from 'node:crypto';
 import { config } from '../config.js';
+import { generateMockWav, getMockTranscription } from './mockService.js';
 
 const isRetryableStatus = (status) => status === 429 || status >= 500;
 const ttsMemoryCache = new Map();
@@ -104,9 +105,7 @@ async function fetchWithRetry(url, options, maxRetries = 3) {
  */
 export async function synthesizeSpeech(ttsPayload) {
   if (!config.isKeyConfigured()) {
-    const error = new Error('Gnani voice is not connected. Configure GNANI_API_KEY to synthesize audio.');
-    error.status = 503;
-    throw error;
+    return { buffer: generateMockWav(), contentType: 'audio/wav', isMock: true };
   }
 
   const normalizedPayload = {
@@ -183,9 +182,7 @@ export function getCachedSpeechStatus(payloads = []) {
  */
 export async function transcribeSpeech(rawAudioBuffer, contentType) {
   if (!config.isKeyConfigured()) {
-    const error = new Error('Gnani voice is not connected. Configure GNANI_API_KEY to transcribe audio.');
-    error.status = 503;
-    throw error;
+    return { ...getMockTranscription(), isMock: true };
   }
 
   // Identical upload fired twice → one Gnani call.

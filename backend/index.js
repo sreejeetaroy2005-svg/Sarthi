@@ -99,6 +99,10 @@ async function startServer() {
         engine: 'Express',
         gnaniConfigured: config.isKeyConfigured(),
         geminiConfigured: config.isGeminiKeyConfigured(),
+        keysConfigured: {
+          gnani: config.isKeyConfigured(),
+          gemini: config.isGeminiKeyConfigured(),
+        },
         mockMode: !config.isKeyConfigured(),
         timestamp: new Date().toISOString(),
       });
@@ -109,6 +113,10 @@ async function startServer() {
         status: 'ok',
         gnaniConfigured: config.isKeyConfigured(),
         geminiConfigured: config.isGeminiKeyConfigured(),
+        keysConfigured: {
+          gnani: config.isKeyConfigured(),
+          gemini: config.isGeminiKeyConfigured(),
+        },
         mockMode: !config.isKeyConfigured(),
         timestamp: new Date().toISOString(),
       });
@@ -245,6 +253,10 @@ function startNativeServer() {
         engine: 'Native Node.js HTTP',
         gnaniConfigured: config.isKeyConfigured(),
         geminiConfigured: config.isGeminiKeyConfigured(),
+        keysConfigured: {
+          gnani: config.isKeyConfigured(),
+          gemini: config.isGeminiKeyConfigured(),
+        },
         mockMode: !config.isKeyConfigured(),
         timestamp: new Date().toISOString(),
       }));

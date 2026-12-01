@@ -33,6 +33,13 @@ dist-ssr/
 .env.development.local
 .env.test.local
 .env.production.local
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+secrets.json
+secrets.*.json
 
 # Backups and temporary zip files
 *.zip

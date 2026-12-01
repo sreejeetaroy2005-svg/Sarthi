@@ -64,11 +64,11 @@ function seedDemoMode() {
   localStorage.removeItem('sarthi_travel_progress');
 }
 
-function GnaniStatusBanner({ connected }) {
-  if (connected !== false) return null;
+function GnaniStatusBanner({ keys }) {
+  if (!keys || (keys.gnani && keys.gemini)) return null;
   return (
-    <div role="status" className="fixed top-3 left-1/2 -translate-x-1/2 z-[120] rounded-full border border-red-300 bg-red-50 px-4 py-2 text-xs font-bold text-red-800 shadow-lg">
-      Gnani voice not connected
+    <div role="status" className="fixed top-3 left-1/2 -translate-x-1/2 z-[120] max-w-[calc(100%-2rem)] rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-center text-xs font-bold text-amber-900 shadow-lg">
+      Key not set: running in demo mode. Voice and Gemini features use their local fallbacks.
     </div>
   );
 }
@@ -265,7 +265,7 @@ export default function App() {
   const [clockPulse, setClockPulse] = useState(0);
   const [storyLoading, setStoryLoading] = useState(false);
   const [storyError, setStoryError] = useState('');
-  const [gnaniConnected, setGnaniConnected] = useState(null);
+  const [keysConfigured, setKeysConfigured] = useState(null);
 
   useEffect(() => {
     let active = true;
@@ -277,11 +277,11 @@ export default function App() {
       .then((health) => {
         const connected = health.gnaniConfigured === true && health.mockMode !== true;
         console.info(`[Gnani] real Gnani ${connected ? 'active' : 'inactive'} (mockMode=${Boolean(health.mockMode)})`);
-        if (active) setGnaniConnected(connected);
+        if (active) setKeysConfigured({ gnani: connected, gemini: health.geminiConfigured === true });
       })
       .catch((error) => {
         console.warn('[Gnani] health check failed; real Gnani is inactive:', error.message);
-        if (active) setGnaniConnected(false);
+        if (active) setKeysConfigured({ gnani: false, gemini: false });
       });
     return () => { active = false; };
   }, []);
@@ -1095,7 +1095,7 @@ export default function App() {
   if (arMonument) {
     return (
       <>
-      <GnaniStatusBanner connected={gnaniConnected} />
+      <GnaniStatusBanner keys={keysConfigured} />
       <LiveGuideView
         monument={arMonument}
         userLanguage={userLanguage}
@@ -1110,7 +1110,7 @@ export default function App() {
   if (storyMonument) {
     return (
       <>
-      <GnaniStatusBanner connected={gnaniConnected} />
+      <GnaniStatusBanner keys={keysConfigured} />
       <LandmarkStoryView
         monument={storyMonument}
         onClose={() => setStoryMonument(null)}
@@ -1135,7 +1135,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col justify-between selection:bg-primary selection:text-on-primary">
-      <GnaniStatusBanner connected={gnaniConnected} />
+      <GnaniStatusBanner keys={keysConfigured} />
 
       {/* Toast Notification Banner */}
       {toast && (

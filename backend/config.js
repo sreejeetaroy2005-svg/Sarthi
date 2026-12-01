@@ -52,13 +52,9 @@ export const config = {
   geminiModel: process.env.GEMINI_MODEL || 'gemini-3.8-flash',
   corsOrigin: process.env.CORS_ORIGIN || '*',
   isKeyConfigured() {
-    return Boolean(
-      this.gnaniApiKey &&
-      this.gnaniApiKey !== 'your_gnani_api_key_here' &&
-      this.gnaniApiKey.trim() !== ''
-    );
+    return Boolean(this.gnaniApiKey && !/^your_(?:(?:gnani|gemini)_)?(?:api_)?key_here$/i.test(this.gnaniApiKey.trim()));
   },
   isGeminiKeyConfigured() {
-    return Boolean(this.geminiApiKey && this.geminiApiKey !== 'your_gemini_api_key_here' && this.geminiApiKey.trim());
+    return Boolean(this.geminiApiKey && !/^your_(?:(?:gnani|gemini)_)?(?:api_)?key_here$/i.test(this.geminiApiKey.trim()));
   },
 };

@@ -2,6 +2,28 @@
 
 > A live AI guide that sees where you are, speaks your mother tongue, and re-plans your day as it happens.
 
+## Run with Docker
+
+```bash
+git clone <repo>
+cd Sarthi-main
+docker compose up --build
+```
+
+Open <http://localhost:3000>. Sarthi starts without API keys in demo mode. Gnani keys enable speech-to-text and text-to-speech; a Gemini key enables photo identification, the optional AI planning endpoint, grounded Guided Walk answers, and Gemini-written Trip Stories. Browser speech and the existing local matching and rules-based fallbacks remain available without keys.
+
+To enable those services, copy `.env.example` to `.env` and add your own keys. The example file contains placeholders only.
+
+## What we built during the hackathon
+
+- Original planning modules: `planner` and `nextStep`.
+- Local question matching: `qaMatch`.
+- Provider clients: `aiClient` and `gnaniClient`.
+- React `views` for language onboarding, planning, exploration, and the travel-day guide.
+- Backend services for Gnani voice, Gemini AI, and mock/demo responses.
+
+The repository contains more than 300 lines of original application code across these modules.
+
 ## Solution pitch
 
 A traveler should not have to go 2,000 km to find a guide who speaks their language. Sarthi is a voice-first companion for India’s heritage sites: it helps plan the day, guides travelers through each stop, answers spoken questions in their language, and adapts what comes next as the day unfolds.
